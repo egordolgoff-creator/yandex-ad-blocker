@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; width: 260px; margin: 0; padding: 16px; color: #1a1a1a; }
+    h1 { font-size: 15px; margin: 0 0 4px; }
+    p { font-size: 12px; color: #666; margin: 0 0 14px; line-height: 1.4; }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .row span { font-size: 13px; }
+    .switch { position: relative; width: 40px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #ccc; border-radius: 22px; cursor: pointer; transition: .2s; }
+    .slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    input:checked + .slider { background: #fc3f1d; }
+    input:checked + .slider::before { transform: translateX(18px); }
+    .hint { margin-top: 12px; font-size: 11px; color: #999; }
+  </style>
+</head>
+<body>
+  <h1>Чистая Почта</h1>
+  <p>Реклама в Яндекс Почте и на других сайтах скрывается автоматически.</p>
+  <div class="row">
+    <span>Блокировка рекламы</span>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div class="hint">После переключения обновите открытые вкладки (F5).</div>
+  <script src="popup.js"></script>
+</body>
+</html>
