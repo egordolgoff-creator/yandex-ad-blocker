@@ -1,0 +1,40 @@
+/* Универсальное косметическое скрытие рекламы на всех сайтах. */
+
+ins.adsbygoogle,
+[id^="google_ads_iframe"],
+[id^="div-gpt-ad"],
+[id^="google_ads"],
+div[id^="yandex_rtb"],
+div[id^="adfox_"],
+[id^="adfox-banner"],
+.yad-rtb,
+.yandex_rtb,
+[class^="adfox_placeholder"],
+div[id*="adfox"],
+div[class*="yandex_rtb"],
+iframe[src*="googlesyndication"],
+iframe[src*="doubleclick"],
+iframe[src*="yabs.yandex"],
+iframe[src*="an.yandex"],
+iframe[src*="adfox."],
+iframe[src*="adnxs.com"],
+iframe[src*="criteo."],
+[data-ad-name],
+[data-ad-unit],
+.adv-slot,
+.ad-container,
+.ad-banner,
+.adunit,
+.dfp-ad,
+.taboola-block,
+.outbrain-block,
+#taboola-below-article,
+.rc-uid-xxx {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}

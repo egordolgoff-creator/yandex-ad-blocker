@@ -1,0 +1,51 @@
+/* Яндекс Почта — косметическое скрытие рекламы. */
+
+/* Правая рекламная колонка */
+[data-testid^="page-layout_right-column_"],
+.RightColumnRoot,
+.BannersBlock,
+div[class*="disableAdsContainer"],
+div[class*="RightAd"],
+aside[class*="Advert"] {
+  display: none !important;
+}
+
+/* Рекламный баннер над списком писем */
+div[data-testid="content-header_container"] > div[class]:has(> div:only-child:empty) {
+  display: none !important;
+}
+[id^="js-mail-layout-content-header"] > div ~ div:not([data-testid]) {
+  min-height: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Рекламная строка/баннер Яндекс Директа */
+.DirectLine,
+#js-messages-direct,
+[class*="direct-ad"],
+[class*="DirectAd"],
+[data-testid*="advert"],
+[data-cerber-id*="advert"] {
+  display: none !important;
+}
+
+/* Прочие рекламные места Почты */
+.ComposeDoneScreen-Ads,
+div[class^="MidgetsPanel"],
+#js-layout-inner ~ div[class^="Loading-m__root--"],
+.qa-LeftColumn-Footer-Promo[href="https://ya.ru"],
+[class*="AdBanner"],
+[class*="Banner-Ad"] {
+  display: none !important;
+}
+
+/* Сетевые рекламные iframe */
+iframe[src*="yabs.yandex"],
+iframe[src*="an.yandex"],
+iframe[src*="adfox."],
+iframe[src*="googlesyndication"],
+iframe[src*="doubleclick"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Чистая Почта — блокировщик рекламы",
+  "short_name": "Чистая Почта",
+  "version": "1.0.6",
+  "description": "Убирает рекламу в Яндекс Почте (баннер над списком писем и правая колонка) и блокирует рекламные сети на остальных сайтах.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_networks",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://mail.yandex.ru/*",
+        "*://mail.yandex.com/*",
+        "*://mail.yandex.by/*",
+        "*://mail.yandex.kz/*",
+        "*://mail.yandex.ua/*",
+        "*://mail.yandex.uz/*",
+        "*://360.yandex.ru/mail/*",
+        "*://360.yandex.com/mail/*"
+      ],
+      "css": [
+        "css/mail.css"
+      ],
+      "js": [
+        "js/mail.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://dzen.ru/*",
+        "*://www.dzen.ru/*",
+        "*://sportsdzen.ru/*"
+      ],
+      "css": [
+        "css/dzen.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "css": [
+        "css/generic.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Чистая Почта",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
